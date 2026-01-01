@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "encryption_keys",
+  "info": {
+    "singularName": "encryption-key",
+    "pluralName": "encryption-keys",
+    "displayName": "Encryption Key",
+    "description": "Public encryption keys for E2EE"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "unique": true
+    },
+    "identityKey": {
+      "type": "text",
+      "required": true
+    },
+    "signedPreKey": {
+      "type": "json",
+      "required": true
+    },
+    "signedPreKeySignature": {
+      "type": "text",
+      "required": true
+    },
+    "signedPreKeyId": {
+      "type": "integer",
+      "required": true
+    },
+    "oneTimePreKeys": {
+      "type": "json",
+      "default": []
+    }
+  }
+}

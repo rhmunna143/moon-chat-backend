@@ -1,0 +1,74 @@
+{
+  "kind": "collectionType",
+  "collectionName": "temp_files",
+  "info": {
+    "singularName": "temp-file",
+    "pluralName": "temp-files",
+    "displayName": "Temp File",
+    "description": "Temporary encrypted file storage"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fileId": {
+      "type": "uid",
+      "required": true
+    },
+    "uploadedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "required": true
+    },
+    "fileName": {
+      "type": "string",
+      "required": true
+    },
+    "fileSize": {
+      "type": "biginteger",
+      "required": true
+    },
+    "mimeType": {
+      "type": "string",
+      "required": true
+    },
+    "totalChunks": {
+      "type": "integer",
+      "required": true
+    },
+    "uploadedChunks": {
+      "type": "integer",
+      "default": 0
+    },
+    "checksum": {
+      "type": "string"
+    },
+    "storagePath": {
+      "type": "string",
+      "private": true
+    },
+    "downloadToken": {
+      "type": "string",
+      "private": true
+    },
+    "expiresAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "maxDownloads": {
+      "type": "integer",
+      "default": 1
+    },
+    "downloadCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["uploading", "ready", "downloaded", "expired", "deleted"],
+      "default": "uploading"
+    }
+  }
+}

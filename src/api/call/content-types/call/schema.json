@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "calls",
+  "info": {
+    "singularName": "call",
+    "pluralName": "calls",
+    "displayName": "Call",
+    "description": "Voice and video calls"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "caller": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "required": true
+    },
+    "receiver": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["audio", "video"],
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["initiating", "ringing", "ongoing", "ended", "missed", "rejected"],
+      "default": "initiating"
+    },
+    "startedAt": {
+      "type": "datetime"
+    },
+    "endedAt": {
+      "type": "datetime"
+    },
+    "duration": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

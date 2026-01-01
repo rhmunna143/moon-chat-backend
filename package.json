@@ -1,0 +1,41 @@
+{
+  "name": "moon-chat-backend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A Strapi application",
+  "scripts": {
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "build": "strapi build",
+    "strapi": "strapi",
+    "deploy": "strapi deploy"
+  },
+  "dependencies": {
+    "@strapi/plugin-cloud": "4.25.0",
+    "@strapi/plugin-i18n": "4.25.0",
+    "@strapi/plugin-users-permissions": "4.25.0",
+    "@strapi/strapi": "4.25.0",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "8.6.0",
+    "libphonenumber-js": "^1.12.33",
+    "mime-types": "^2.1.35",
+    "node-cron": "^3.0.3",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "5.3.4",
+    "socket.io": "^4.8.3",
+    "styled-components": "5.3.3",
+    "uuid": "^9.0.1"
+  },
+  "author": {
+    "name": "A Strapi developer"
+  },
+  "strapi": {
+    "uuid": "8448db05-ca5b-4df2-a4cc-9713918f0e4e"
+  },
+  "engines": {
+    "node": ">=18.0.0 <=20.x.x",
+    "npm": ">=6.0.0"
+  },
+  "license": "MIT"
+}

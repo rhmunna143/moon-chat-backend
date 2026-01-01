@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "file_chunks",
+  "info": {
+    "singularName": "file-chunk",
+    "pluralName": "file-chunks",
+    "displayName": "File Chunk",
+    "description": "Chunks of encrypted files"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tempFile": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::temp-file.temp-file",
+      "required": true
+    },
+    "chunkIndex": {
+      "type": "integer",
+      "required": true
+    },
+    "chunkPath": {
+      "type": "string",
+      "required": true,
+      "private": true
+    },
+    "chunkSize": {
+      "type": "integer",
+      "required": true
+    },
+    "nonce": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

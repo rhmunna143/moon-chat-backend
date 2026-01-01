@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "friend_requests",
+  "info": {
+    "singularName": "friend-request",
+    "pluralName": "friend-requests",
+    "displayName": "Friend Request",
+    "description": "Friend request management"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "sender": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "required": true
+    },
+    "receiverPhone": {
+      "type": "string",
+      "required": true
+    },
+    "receiver": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "accepted", "rejected", "blocked", "cancelled"],
+      "default": "pending"
+    },
+    "message": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "respondedAt": {
+      "type": "datetime"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "messages",
+  "info": {
+    "singularName": "message",
+    "pluralName": "messages",
+    "displayName": "Message",
+    "description": "Encrypted chat messages"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "conversation": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::conversation.conversation",
+      "required": true
+    },
+    "sender": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["text", "image", "video", "audio", "document", "voice_note", "large_file"],
+      "default": "text"
+    },
+    "encryptedContent": {
+      "type": "text",
+      "required": true
+    },
+    "nonce": {
+      "type": "string",
+      "required": true
+    },
+    "encryptionHeader": {
+      "type": "json"
+    },
+    "tempFile": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::temp-file.temp-file"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["sent", "delivered", "read"],
+      "default": "sent"
+    },
+    "readBy": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

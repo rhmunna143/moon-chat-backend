@@ -1,0 +1,1271 @@
+{
+  "info": {
+    "_postman_id": "moonchat-backend-collection",
+    "name": "MoonChat Backend API",
+    "description": "Complete API collection for MoonChat secure messaging backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:1337",
+      "type": "string"
+    },
+    {
+      "key": "jwt",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "phoneNumber",
+      "value": "+15551234567",
+      "type": "string"
+    },
+    {
+      "key": "otpCode",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Send OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"{{phoneNumber}}\",\n  \"type\": \"login\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/send-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "send-otp"]
+            },
+            "description": "Send OTP to phone number for authentication"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify OTP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.jwt) {",
+                  "    pm.collectionVariables.set('jwt', jsonData.jwt);",
+                  "}",
+                  "if (jsonData.user && jsonData.user.id) {",
+                  "    pm.collectionVariables.set('userId', jsonData.user.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"{{phoneNumber}}\",\n  \"code\": \"{{otpCode}}\",\n  \"type\": \"login\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/verify-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "verify-otp"]
+            },
+            "description": "Verify OTP code and get JWT token"
+          },
+          "response": []
+        },
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.jwt) {",
+                  "    pm.collectionVariables.set('jwt', jsonData.jwt);",
+                  "}",
+                  "if (jsonData.user && jsonData.user.id) {",
+                  "    pm.collectionVariables.set('userId', jsonData.user.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"{{phoneNumber}}\",\n  \"name\": \"John Doe\",\n  \"about\": \"Hey there! I am using MoonChat\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Register a new user after OTP verification"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            },
+            "description": "Get current authenticated user profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Current User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Updated\",\n  \"about\": \"Updated status message\",\n  \"privacySettings\": {\n    \"lastSeen\": \"contacts\",\n    \"profilePhoto\": \"everyone\",\n    \"about\": \"everyone\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            },
+            "description": "Update current user profile"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Encryption Keys",
+      "item": [
+        {
+          "name": "Upload Key Bundle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identityKey\": \"base64-encoded-identity-key\",\n  \"signedPreKey\": {\n    \"keyId\": 1,\n    \"publicKey\": \"base64-encoded-signed-prekey\",\n    \"signature\": \"base64-encoded-signature\"\n  },\n  \"oneTimePreKeys\": [\n    {\n      \"keyId\": 1,\n      \"publicKey\": \"base64-encoded-onetime-key-1\"\n    },\n    {\n      \"keyId\": 2,\n      \"publicKey\": \"base64-encoded-onetime-key-2\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/keys/bundle",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "keys", "bundle"]
+            },
+            "description": "Upload encryption key bundle (identity key, signed prekey, one-time prekeys)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Key Bundle",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/keys/bundle/:userId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "keys", "bundle", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "description": "Get a user's key bundle for initiating encrypted communication"
+          },
+          "response": []
+        },
+        {
+          "name": "Add One-Time Keys",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oneTimePreKeys\": [\n    {\n      \"keyId\": 100,\n      \"publicKey\": \"base64-encoded-new-onetime-key\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/keys/onetime",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "keys", "onetime"]
+            },
+            "description": "Add additional one-time prekeys to replenish supply"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete One-Time Key",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/keys/onetime/:keyId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "keys", "onetime", ":keyId"],
+              "variable": [
+                {
+                  "key": "keyId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Delete a used one-time prekey"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Friend Requests",
+      "item": [
+        {
+          "name": "Get All Friend Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/friend-requests?type=all",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "friend-requests"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "all",
+                  "description": "Filter: sent, received, or all"
+                }
+              ]
+            },
+            "description": "Get all friend requests (sent, received, or all)"
+          },
+          "response": []
+        },
+        {
+          "name": "Send Friend Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"+15559876543\",\n  \"message\": \"Hi! Let's connect on MoonChat\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/friend-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "friend-requests"]
+            },
+            "description": "Send a friend request to a phone number"
+          },
+          "response": []
+        },
+        {
+          "name": "Accept Friend Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/friend-requests/:id/accept",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "friend-requests", ":id", "accept"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Accept a pending friend request"
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Friend Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/friend-requests/:id/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "friend-requests", ":id", "reject"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Reject a pending friend request"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Friend Request",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/friend-requests/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "friend-requests", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Cancel/delete a friend request you sent"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "item": [
+        {
+          "name": "Get All Contacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contacts?includeBlocked=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contacts"],
+              "query": [
+                {
+                  "key": "includeBlocked",
+                  "value": "false"
+                }
+              ]
+            },
+            "description": "Get all contacts for the authenticated user"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Contact",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"Best Friend\",\n  \"isFavorite\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contacts/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contacts", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Update contact nickname or favorite status"
+          },
+          "response": []
+        },
+        {
+          "name": "Block Contact",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contacts/:id/block",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contacts", ":id", "block"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Block a contact"
+          },
+          "response": []
+        },
+        {
+          "name": "Unblock Contact",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contacts/:id/unblock",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contacts", ":id", "unblock"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Unblock a previously blocked contact"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Contact",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contacts/:id/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contacts", ":id", "verify"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Mark contact as verified (safety number verified)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Contact",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contacts/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contacts", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Delete a contact"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Conversations",
+      "item": [
+        {
+          "name": "Get All Conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/conversations?page=1&pageSize=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conversations"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Get all conversations for the authenticated user"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Private Conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"private\",\n  \"participantId\": 2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/conversations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conversations"]
+            },
+            "description": "Create a new private conversation"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Group Conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"group\",\n  \"participantIds\": [2, 3, 4],\n  \"groupName\": \"Project Team\",\n  \"groupAvatar\": \"base64-encoded-image\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/conversations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conversations"]
+            },
+            "description": "Create a new group conversation"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Conversation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/conversations/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conversations", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Get a specific conversation by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Conversation Messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/conversations/:id/messages?page=1&pageSize=50&before=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conversations", ":id", "messages"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "50"
+                },
+                {
+                  "key": "before",
+                  "value": "",
+                  "description": "Get messages before this message ID"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Get messages in a conversation with pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Group Conversation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupName\": \"Updated Team Name\",\n  \"groupAvatar\": \"new-base64-image\",\n  \"addParticipants\": [5, 6],\n  \"removeParticipants\": [3]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/conversations/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conversations", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Update group conversation settings"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": 1,\n  \"type\": \"text\",\n  \"encryptedContent\": \"base64-encrypted-message-content\",\n  \"nonce\": \"base64-nonce\",\n  \"replyTo\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/messages",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages"]
+            },
+            "description": "Send an encrypted message to a conversation"
+          },
+          "response": []
+        },
+        {
+          "name": "Send Media Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": 1,\n  \"type\": \"image\",\n  \"encryptedContent\": \"base64-encrypted-message-content\",\n  \"nonce\": \"base64-nonce\",\n  \"mediaMetadata\": {\n    \"fileId\": \"temp-file-uuid\",\n    \"fileName\": \"photo.jpg\",\n    \"fileSize\": 1024000,\n    \"mimeType\": \"image/jpeg\",\n    \"thumbnail\": \"base64-thumbnail\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/messages",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages"]
+            },
+            "description": "Send an encrypted media message"
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Message as Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/:id/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", ":id", "read"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Mark a single message as read"
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Messages as Read (Bulk)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messageIds\": [1, 2, 3, 4, 5]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/read-bulk",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", "read-bulk"]
+            },
+            "description": "Mark multiple messages as read in bulk"
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Message as Delivered",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/:id/delivered",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "messages", ":id", "delivered"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Mark a message as delivered"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Files",
+      "item": [
+        {
+          "name": "Initialize File Upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileName\": \"document.pdf\",\n  \"fileSize\": 5242880,\n  \"mimeType\": \"application/pdf\",\n  \"totalChunks\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/files/init",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "files", "init"]
+            },
+            "description": "Initialize a chunked file upload"
+          },
+          "response": []
+        },
+        {
+          "name": "Upload File Chunk",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chunkIndex\": 0,\n  \"chunkData\": \"base64-encoded-encrypted-chunk-data\",\n  \"nonce\": \"base64-chunk-nonce\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/files/:fileId/chunk",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "files", ":fileId", "chunk"],
+              "variable": [
+                {
+                  "key": "fileId",
+                  "value": "uuid-file-id"
+                }
+              ]
+            },
+            "description": "Upload an encrypted file chunk"
+          },
+          "response": []
+        },
+        {
+          "name": "Complete File Upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/files/:fileId/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "files", ":fileId", "complete"],
+              "variable": [
+                {
+                  "key": "fileId",
+                  "value": "uuid-file-id"
+                }
+              ]
+            },
+            "description": "Mark file upload as complete after all chunks uploaded"
+          },
+          "response": []
+        },
+        {
+          "name": "Get File Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/files/:fileId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "files", ":fileId"],
+              "variable": [
+                {
+                  "key": "fileId",
+                  "value": "uuid-file-id"
+                }
+              ]
+            },
+            "description": "Get file metadata and download information"
+          },
+          "response": []
+        },
+        {
+          "name": "Download File Chunk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/files/:fileId/chunk/:chunkIndex?token=download-token",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "files", ":fileId", "chunk", ":chunkIndex"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "download-token"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "fileId",
+                  "value": "uuid-file-id"
+                },
+                {
+                  "key": "chunkIndex",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Download a specific encrypted chunk of a file"
+          },
+          "response": []
+        },
+        {
+          "name": "Mark File as Downloaded",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/files/:fileId/downloaded",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "files", ":fileId", "downloaded"],
+              "variable": [
+                {
+                  "key": "fileId",
+                  "value": "uuid-file-id"
+                }
+              ]
+            },
+            "description": "Mark file as downloaded (can trigger cleanup)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete File",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/files/:fileId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "files", ":fileId"],
+              "variable": [
+                {
+                  "key": "fileId",
+                  "value": "uuid-file-id"
+                }
+              ]
+            },
+            "description": "Delete a file and its chunks"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Calls",
+      "item": [
+        {
+          "name": "Initiate Call",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receiverId\": 2,\n  \"type\": \"video\",\n  \"conversationId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calls",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calls"]
+            },
+            "description": "Initiate a new audio or video call"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Call Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ended\",\n  \"duration\": 180\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calls/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calls", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Update call status (answered, rejected, ended, etc.)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Call",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/calls/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calls", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Get call details by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Call History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/calls/history?page=1&pageSize=20&type=all",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calls", "history"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "20"
+                },
+                {
+                  "key": "type",
+                  "value": "all",
+                  "description": "Filter: all, missed, incoming, outgoing"
+                }
+              ]
+            },
+            "description": "Get call history with filtering options"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Socket.io Events",
+      "item": [
+        {
+          "name": "Socket.io Connection Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/socket.io/?EIO=4&transport=polling",
+              "host": ["{{baseUrl}}"],
+              "path": ["socket.io", ""],
+              "query": [
+                {
+                  "key": "EIO",
+                  "value": "4"
+                },
+                {
+                  "key": "transport",
+                  "value": "polling"
+                }
+              ]
+            },
+            "description": "Test Socket.io endpoint availability\n\n## Socket.io Events\n\n### Chat Events\n- **message:send** - Send a message\n- **message:new** - New message received\n- **message:read** - Mark message as read\n- **message:read:ack** - Read receipt acknowledgment\n- **typing:start** - User started typing\n- **typing:stop** - User stopped typing\n- **typing** - Typing indicator broadcast\n\n### Call Events\n- **call:initiate** - Start a call\n- **call:incoming** - Incoming call notification\n- **call:answer** - Answer a call\n- **call:answered** - Call was answered\n- **call:reject** - Reject a call\n- **call:rejected** - Call was rejected\n- **call:end** - End a call\n- **call:ended** - Call ended notification\n- **call:ice-candidate** - ICE candidate exchange\n\n### Presence Events\n- **presence:check** - Check user online status\n- **presence:status** - User status response\n- **presence:subscribe** - Subscribe to user presence\n- **presence:unsubscribe** - Unsubscribe from user presence\n- **user:online** - User came online\n- **user:offline** - User went offline\n\n### Connection\nConnect with: `io('http://localhost:1337', { auth: { token: 'JWT_TOKEN' } })`"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

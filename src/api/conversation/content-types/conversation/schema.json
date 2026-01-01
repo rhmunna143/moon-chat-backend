@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "conversations",
+  "info": {
+    "singularName": "conversation",
+    "pluralName": "conversations",
+    "displayName": "Conversation",
+    "description": "Chat conversations"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": ["private", "group"],
+      "default": "private"
+    },
+    "participants": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user"
+    },
+    "lastMessageAt": {
+      "type": "datetime"
+    },
+    "groupName": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "groupAvatar": {
+      "type": "media",
+      "allowedTypes": ["images"]
+    }
+  }
+}
